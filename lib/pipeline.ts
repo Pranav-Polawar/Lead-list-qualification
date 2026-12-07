@@ -4,9 +4,9 @@ import { cleanCompanyName, cleanFirstName, cleanLastName } from './clean';
 import { checkEmail } from './domain';
 
 const BUDGET_MS = 40_000;   // each tick works for at most this long (Vercel function limit is 60s)
-const COMPANY_BATCH = 25;   // companies per LLM call
-const TITLE_BATCH = 60;     // titles per LLM call
-const PARALLEL = 6;         // LLM calls in flight
+const COMPANY_BATCH = 10;   // companies per LLM call
+const TITLE_BATCH = 15;     // titles per LLM call
+const PARALLEL = 1;         // LLM calls in flight
 
 type Stage = 'import' | 'preprocess' | 'prompts' | 'company_fit' | 'title_fit' | 'post_checks' | 'finalize' | 'completed';
 
